@@ -26,7 +26,8 @@ const cryptoSlice = createSlice({
   },
   reducers: {
     clearCrypto: (state) => {
-      (state.coin = []), (state.status = "idle");
+      state.coin = [];
+      state.status = "idle";
     },
   },
   extraReducers: (builder) => {
@@ -35,14 +36,16 @@ const cryptoSlice = createSlice({
         state.status = "loading";
       })
       .addCase(fetchCrypto.fulfilled, (state, action) => {
-        (state.status = "success"), (state.coin = action.payload);
+        (state.status = "success");
+         (state.coin = action.payload);
       })
       .addCase(fetchCrypto.rejected, (state, action) => {
+        console.log("Action", action);
         state.status = "failed";
         state.error = action.error.message;
-      });
+      }); 
   },
 });
 
-export const {clearCrypto} = cryptoSlice.actions;
+export const { clearCrypto } = cryptoSlice.actions;
 export default cryptoSlice.reducer;

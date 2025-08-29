@@ -8,7 +8,7 @@ import { clearCrypto, fetchCrypto } from "./redux/feature/crypto/cryptoSlice";
 
 function App() {
   const dispatch = useDispatch();
-  const { coin, status, error } = useSelector((state) => state.crypto);
+  const { coin, status, error } = useSelector((store) => store.crypto);
 
   useEffect(() => {
     dispatch(fetchCrypto());
@@ -20,7 +20,7 @@ function App() {
       <Container>
         <Row className="mb-4">
           <Col>
-            <h1 className="display-4 text-center mb- 4">crypto price traker</h1>
+            <h1 className="display-4 text-center mb-4">crypto price traker</h1>
             <div className="d-flex justify-content-center gap-3 mb-4">
               <Button onClick={() => dispatch(fetchCrypto())} variant="primary">
                 {" "}
