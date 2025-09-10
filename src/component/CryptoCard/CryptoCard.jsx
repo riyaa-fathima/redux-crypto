@@ -1,15 +1,15 @@
 import React, { useEffect } from "react";
 import { Badge, Button, Card, ListGroup } from "react-bootstrap";
 import { useDispatch, useSelector } from "react-redux";
-import { addFavourite } from "../../redux/feature/favourite/favouriteSlice";
+import { addFavourite, removeFavourite} from "../../redux/feature/favourite/favouriteSlice";
 
 function CryptoCard({ coins, status }) {
   const favourite = useSelector((state) => state.favourite.list);
   const dispatch = useDispatch();
   return (
     <Card>
-      <Card.Header>
-        <h3>currencies</h3>
+      <Card.Header className="bg-success text-white">
+        <h3 >currencies</h3>
       </Card.Header>
 
       <Card.Body>
@@ -34,12 +34,19 @@ function CryptoCard({ coins, status }) {
                 </div>
                 <Badge bg="success">{coin.current_price}</Badge>
 
-                <Button
-                  onClick={() => dispatch(addFavourite(coin.id))}
-                  variant="primary"
-                >
-                  Add-favourite
-                </Button>
+                {favourite.includes(coin.id) ? (
+                  <Button 
+                  onClick={()=> dispatch(removeFavourite(coin.id))}
+                  variant="success"
+                  > remove</Button>
+                ) : (
+                  <Button
+                    onClick={() => dispatch(addFavourite(coin.id))}
+                    variant="success"
+                  >
+                    Add-favourite
+                  </Button>
+                )}
               </ListGroup.Item>
             ))}
           </ListGroup>
@@ -50,4 +57,3 @@ function CryptoCard({ coins, status }) {
 }
 
 export default CryptoCard;
-

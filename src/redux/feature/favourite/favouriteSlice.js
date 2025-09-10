@@ -11,7 +11,10 @@ const favouriteSlice = createSlice({
         state.list.push(action.payload);
       }
     },
+    removeFavourite: (state,  action) =>{
+      state.list=state.list.filter((id)=> id !==action.payload)
+    }
   },
 });
-export const { addFavourite } = favouriteSlice.actions;
+export const {removeFavourite, addFavourite } = favouriteSlice.actions;
 export default favouriteSlice.reducer;
