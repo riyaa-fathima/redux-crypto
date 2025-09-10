@@ -6,7 +6,7 @@ const FavouriteCard = ({ coins }) => {
   const favourites = useSelector((state) => state.favourite.list);
   return (
     <Card className="sticky-top" style={{ top: "20px" }}>
-      <Card.Header className="mb-3">
+      <Card.Header className="mb-3 bg-success text-white">
         <h4>Your Favorites</h4>
       </Card.Header>
       <Card.Body>

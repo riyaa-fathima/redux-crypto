@@ -8,8 +8,8 @@ function CryptoCard({ coins, status }) {
   const dispatch = useDispatch();
   return (
     <Card>
-      <Card.Header>
-        <h3>currencies</h3>
+      <Card.Header className="bg-success text-white">
+        <h3 >currencies</h3>
       </Card.Header>
 
       <Card.Body>
@@ -37,11 +37,12 @@ function CryptoCard({ coins, status }) {
                 {favourite.includes(coin.id) ? (
                   <Button 
                   onClick={()=> dispatch(removeFavourite(coin.id))}
+                  variant="success"
                   > remove</Button>
                 ) : (
                   <Button
                     onClick={() => dispatch(addFavourite(coin.id))}
-                    variant="primary"
+                    variant="success"
                   >
                     Add-favourite
                   </Button>
